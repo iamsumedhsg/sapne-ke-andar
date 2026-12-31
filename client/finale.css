@@ -1,0 +1,30 @@
+#skip-ending{position:fixed;bottom:max(4%,env(safe-area-inset-bottom));right:4%;width:auto;font-size:clamp(13px,2vmin,18px);padding:0 1.2em;z-index:7}
+#finale.reel,#finale.photo,#finale.medals{inset:0;overflow:hidden}
+.reel>div{position:absolute;left:50%;top:50%;display:grid;align-content:center;color:#fff4cf;line-height:1.06;letter-spacing:-.025em}
+.reel small,.medals small{font-size:.48em;letter-spacing:.12em;text-transform:uppercase;color:#ffda77;margin-bottom:.26em}
+.reel b{font-weight:800;font-size:.91em}
+#finale h2{font-size:clamp(22px,5vmin,64px);text-shadow:0 .06em #59253c,0 .12em #733a40,0 .2em .3em #3b142c77;letter-spacing:-.04em}
+.medals{padding:6vh 4vw;background:linear-gradient(#301339a6,transparent 70%)}
+.medals section{display:grid;grid-template-columns:repeat(2,1fr);gap:1.7vmin;margin:auto;width:min(94%,90vh)}
+.medals section>div{display:grid;gap:.1em;align-content:center;font-size:clamp(14px,3vmin,36px);padding:.55em .42em;background:#54263fee;border-radius:1em;box-shadow:inset 0 3px 4px #ffa6646b,0 4px #331932}
+.medals small{font-size:.58em;letter-spacing:.04em}
+.medals b{overflow-wrap:anywhere;color:#fff1d3;line-height:1.05}
+.medals span{font-size:.64em;color:#9af0d6}
+.photo{border:clamp(7px,1.6vmin,22px) solid #fff1d1;box-shadow:inset 0 0 4vmin #3e1c4255;animation:flash .52s ease-out}
+.photo h2{position:absolute;top:4%;left:50%;width:60%;transform:translateX(-50%) rotate(-3deg)}
+.photo footer{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));width:min(90%,500px);left:50%;transform:translateX(-50%);display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:.75em;font-size:clamp(14px,2.55vmin,22px)}
+.photo strong{grid-column:1/-1;overflow-wrap:anywhere;color:#fff3d3;font-size:.92em}
+.photo .big{margin:0;pointer-events:auto}
+@keyframes flash{from{background:#fff}to{background:transparent}}
+@media(orientation:portrait){
+ .photo h2{top:10%;width:95%}
+ .medals{padding-top:12vh}
+ .medals section{width:100%}
+ .medals small{font-size:.72em}
+}
+@media(max-height:430px){
+ .medals{padding-top:3vh}
+ .medals section{width:83%;grid-template-columns:repeat(4,1fr)}
+ .photo footer{gap:.36em}
+}
+@media(prefers-reduced-motion:reduce){.photo{animation:none}}

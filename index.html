@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="clay">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#3b2448">
+<title>Sapne Ke Andar · Co-op Dream Adventure</title>
+<link rel="icon" href="/logo.png">
+<link rel="preload" as="image" href="/dream.png">
+</head>
+<body>
+<canvas hidden aria-label="3D dream courtyard"></canvas>
+<main id="home">
+  <div id="sparkles" aria-hidden="true"></div>
+  <div id="menu">
+    <img class="logo" alt="Sapne Ke Andar" src="/logo.png" draggable="false">
+    <div class="modes" role="group" aria-label="Game mode">
+      <button id="practice" aria-pressed="false">Practice</button>
+      <button id="challenge" aria-pressed="true">Challenge</button>
+    </div>
+    <div class="subtitle" aria-live="polite">5 random rounds + Alarm Clock King</div>
+    <button class="big primary" id="create"><i data-icon="create"></i>Create Room</button>
+    <button class="big" id="join"><i data-icon="join"></i>Join Room</button>
+    <button class="solo" id="solo"><i data-icon="play"></i>Play Solo</button>
+  </div>
+  <button id="help" class="glass"><i data-icon="book"></i>How to Play</button>
+</main>
+<div id="hud" hidden>
+  <div id="status"></div>
+  <div id="goal"></div>
+  <div id="advice" hidden></div><div id="warning" hidden></div><div id="prompt" hidden></div><div id="labels"></div>
+  <div id="hint">WASD move　 Space jump　 Shift dash　 Drag to orbit　 E grab　 Q ping</div>
+</div>
+<div class="tools">
+  <button id="audio" aria-label="Sound settings" title="Sound settings" aria-haspopup="dialog" aria-controls="mixer" class="glass"><i data-icon="sound"></i></button>
+  <button id="screen" aria-label="Fullscreen" title="Fullscreen" class="glass"><i data-icon="expand"></i></button>
+  <button id="pause" aria-label="Game menu" title="Game menu (Esc)" class="glass" hidden><i data-icon="pause"></i></button>
+</div>
+<dialog><div id="panel"></div><button id="back" aria-label="Close" class="glass"><i data-icon="close"></i></button></dialog>
+<dialog id="mixer" aria-labelledby="mix-title">
+  <div>
+    <header><h2 id="mix-title">Sound</h2><button id="mix-close" class="glass" aria-label="Close sound settings"><i data-icon="close"></i></button></header>
+    <label for="music">Music</label><output for="music">52%</output>
+    <input id="music" type="range" min="0" max="100" value="52" autofocus>
+    <label for="effects">Effects</label><output for="effects">80%</output>
+    <input id="effects" type="range" min="0" max="100" value="80">
+    <button class="big" id="mix-mute">Mute all</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/client/main.ts"></script>
+</body></html>
